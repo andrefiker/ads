@@ -25,7 +25,7 @@ export default function LandingPageClient() {
 
       <LPHero />
       <LPDemands />
-      <LPDifferences />
+      <div id="tcc"><LPDifferences /></div>
       <LPScheduling />
       <Testimonials />
       <LPFAQ />

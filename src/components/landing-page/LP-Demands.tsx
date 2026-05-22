@@ -59,6 +59,7 @@ export function LPDemands() {
           {demands.map((item, index) => (
             <motion.div
               key={item.title}
+              id={item.title === "TDAH e TEA em Adultos" ? "neurodivergencia" : undefined}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
