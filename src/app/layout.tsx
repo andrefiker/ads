@@ -91,7 +91,24 @@ export default function RootLayout({
         <meta name="msapplication-config" content="/browserconfig.xml" />
         {/* Google tag (gtag.js) - AW-10966063764 */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=AW-10966063764"></script>
-        <script dangerouslySetInnerHTML={{ __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'AW-10966063764');` }} />
+        <script dangerouslySetInnerHTML={{ __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'AW-10966063764');
+        // Conversion tracking: fire the Google Ads "Clicou Contato" conversion
+        // whenever a visitor clicks any WhatsApp link or button on the site.
+        (function(){
+          var SEND_TO = 'AW-10966063764/eYEhCK_w8uYaEJS1g-0o';
+          function isWhatsApp(url){ return typeof url === 'string' && (url.indexOf('wa.me/') > -1 || url.indexOf('api.whatsapp.com') > -1 || url.indexOf('whatsapp.com/send') > -1); }
+          function fire(){ if (typeof gtag === 'function') { gtag('event', 'conversion', {'send_to': SEND_TO}); } }
+          document.addEventListener('click', function(e){
+            var t = e.target;
+            var a = t && t.closest ? t.closest('a[href]') : null;
+            if (a && isWhatsApp(a.getAttribute('href') || '')) { fire(); }
+          }, true);
+          var _open = window.open;
+          window.open = function(url){
+            if (isWhatsApp(url)) { fire(); }
+            return _open.apply(window, arguments);
+          };
+        })();` }} />
       </head>
       <body
         className={`${inter.variable} ${sora.variable} antialiased bg-background text-foreground font-sans`}
